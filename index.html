@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Letter</title>
+  <style>
+    :root {
+      --thread: #7d0e8c;
+      --paper: #f6ead6;
+      --ink: #000000;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #650377, #0c0709);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow: hidden;
+    }
+
+    .scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      width: min(92vw, 460px);
+    }
+
+    .hint {
+      color: #f4d6dc;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+      user-select: none;
+    }
+
+    .scroll-wrap {
+      position: relative;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .rod {
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8c6239, #e6c280, #8c6239);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 2;
+    }
+
+    .paper {
+      background: var(--paper);
+      margin: 0 14px;
+      height: 0;
+      overflow: hidden;
+      transition: height 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 0 28px rgba(120, 78, 42, 0.25);
+      border-left: 2px solid rgba(120, 78, 42, 0.2);
+      border-right: 2px solid rgba(120, 78, 42, 0.2);
+    }
+
+    .scroll-wrap.open .paper {
+      height: 360px;
+    }
+
+    .letter {
+      padding: 22px 26px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid rgba(196, 191, 162, 0.25);
+      margin: 12px;
+    }
+
+    .letter h2 {
+      margin: 0;
+      text-align: center;
+      color: var(--thread);
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    .typed {
+      white-space: pre-wrap;
+      line-height: 1;
+      font-size: 1rem;
+    }
+
+    .thread-btn {
+      margin-top: 6px;
+      background: none;
+      border: none;
+      color: #000000;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(122, 14, 172, 0.196);
+      border: 1px solid rgba(255, 140, 160, 0.35);
+    }
+
+    .thread-btn:hover {
+      background: rgb(255, 252, 221);
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="hint" id="hint">Press the button</div>
+
+    <div class="scroll-wrap" id="scroll">
+      <div class="rod"></div>
+      <div class="paper">
+        <div class="letter">
+          <h2>To my janjouny &#9829;</h2>
+          <div class="typed" id="typed"></div>
+        </div>
+      </div>
+      <div class="rod"></div>
+    </div>
+
+    <button class="thread-btn" id="pullBtn" type="button">
+      <span>&#129525;</span> Press
+    </button>
+  </div>
+
+  <script>
+    const message =
+      "bosy ya janjouny awel haga ana bahebk awy. " +
+      "ana 3aref en ana akher kam youm day2tek awy fa ha2ek 3alia ya rohy.\n\n" +
+      "inshallah hatghayr zy ma etaf2na 3shan 3ayz akaml m3aky el 3omr kolo w hakhaly baly mn mosta2bly zy ma etaf2na w msh hykon fe khena2 tany inshallah.\n\n" +
+      "w inshallah msh hawslek l el level da tany ya zozi bahebk awy awy ana asef en day2tek w msh 3ayzek tz3aly mny tany ya rohy bamout feky&#9829;";
+
+    const scrollEl = document.getElementById("scroll");
+    const pullBtn = document.getElementById("pullBtn");
+    const typedEl = document.getElementById("typed");
+    const hintEl = document.getElementById("hint");
+
+    let timer = null;
+    let isOpen = false;
+
+    function typeText(text, i = 0) {
+      clearTimeout(timer);
+      if (i <= text.length) {
+        typedEl.textContent = text.slice(0, i).replace(/&#9829;/g, "\u2665");
+        timer = setTimeout(() => typeText(text, i + 1), 28);
+      }
+    }
+
+    function toggleScroll() {
+      clearTimeout(timer);
+      isOpen = !isOpen;
+      scrollEl.classList.toggle("open", isOpen);
+
+      if (isOpen) {
+        hintEl.textContent = "Reading...";
+        setTimeout(() => typeText(message), 550);
+      } else {
+        typedEl.textContent = "";
+        hintEl.textContent = "press the button";
+      }
+    }
+
+    pullBtn.addEventListener("click", toggleScroll);
+    scrollEl.addEventListener("click", () => {
+      if (!isOpen) toggleScroll();
+    });
+  </script>
+</body>
+</html>
